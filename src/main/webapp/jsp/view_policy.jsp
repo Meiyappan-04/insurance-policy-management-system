@@ -2,6 +2,12 @@
 <%@ page import="java.util.List" %>
 <%@ page import="com.insurance.model.Policy" %>
 
+<%!
+    private static String esc(Object o) {
+        return o == null ? "" : o.toString().replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;");
+    }
+%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -53,9 +59,9 @@
                 %>
                 <tr>
                     <td><%= p.getPolicyId() %></td>
-                    <td><%= p.getPolicyName() %></td>
-                    <td><%= p.getPolicyType() %></td>
-                    <td><%= p.getCustomerName() %></td>
+                    <td><%= esc(p.getPolicyName()) %></td>
+                    <td><%= esc(p.getPolicyType()) %></td>
+                    <td><%= esc(p.getCustomerName()) %></td>
                     <td><%= p.getPremiumAmount() %></td>
                     <td><%= p.getDurationYears() %> Years</td>
                     <td><%= p.getStartDate() %></td>
@@ -64,9 +70,10 @@
                             Edit
                         </a>
                          |
-                        <a class="btn-delete" href="${pageContext.request.contextPath}/deletePolicy?id=<%= p.getPolicyId() %>" onclick="return confirm('Are you sure you want to delete this policy?');">
-                            Delete
-                        </a>
+                        <form action="${pageContext.request.contextPath}/deletePolicy" method="post" style="display:inline" onsubmit="return confirm('Are you sure you want to delete this policy?');">
+                            <input type="hidden" name="id" value="<%= p.getPolicyId() %>">
+                            <button type="submit" class="btn-delete" style="border:0;cursor:pointer">Delete</button>
+                        </form>
                     </td>
                 </tr>
                 <%

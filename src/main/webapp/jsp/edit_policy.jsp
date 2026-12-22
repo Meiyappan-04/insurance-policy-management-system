@@ -6,6 +6,12 @@
 Policy policy = (Policy) request.getAttribute("policy");
 %>
 
+<%!
+    private static String esc(Object o) {
+        return o == null ? "" : o.toString().replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;");
+    }
+%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -30,13 +36,13 @@ Policy policy = (Policy) request.getAttribute("policy");
     <input type="hidden" name="policyId" value="<%= policy.getPolicyId() %>">
 
     Policy Name:
-    <input type="text" name="policyName" value="<%= policy.getPolicyName() %>" required maxlength="100"><br><br>
+    <input type="text" name="policyName" value="<%= esc(policy.getPolicyName()) %>" required maxlength="100"><br><br>
 
     Policy Type:
-    <input type="text" name="policyType" value="<%= policy.getPolicyType() %>" required><br><br>
+    <input type="text" name="policyType" value="<%= esc(policy.getPolicyType()) %>" required><br><br>
 
     Customer Name:
-    <input type="text" name="customerName" value="<%= policy.getCustomerName() %>" required maxlength="100"><br><br>
+    <input type="text" name="customerName" value="<%= esc(policy.getCustomerName()) %>" required maxlength="100"><br><br>
 
     Premium Amount:
     <input type="number" step="0.01" name="premiumAmount" value="<%= policy.getPremiumAmount() %>" required min="0.01" step="0.01"><br><br>

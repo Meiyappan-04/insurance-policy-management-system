@@ -86,7 +86,13 @@ public class AddPolicyServlet extends HttpServlet {
                 );
                 return;
             }
-            Date startDate = Date.valueOf(dateInput);
+            Date startDate;
+            try {
+                startDate = Date.valueOf(dateInput);
+            } catch (IllegalArgumentException e) {
+                response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Enter a valid start date.");
+                return;
+            }
             // Create Policy object after validation
             Policy policy = new Policy(
                 policyName.trim(),

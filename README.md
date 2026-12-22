@@ -49,7 +49,7 @@ CREATE TABLE policies (
 );
 ```
 
-Update the database connection credentials in `DBConnection.java` before running the application.
+Set the `DB_PASSWORD` environment variable to your MySQL password before running (in Eclipse: server launch configuration, Environment tab).
 
 ## How to Run
 1. Clone or download this repository.
